@@ -8,8 +8,10 @@ navToggle.addEventListener('click', () => {
   const open = mainNav.classList.toggle('open');
   navToggle.setAttribute('aria-expanded', open);
 });
+// EmailJS initialization
+emailjs.init("TmHKmy-wqBAvTDIX5");
 
-// Contact form — placeholder handling.
+// Contact form — placeholder handling *FROMSPREE CODE *.
 const form = document.getElementById('contactForm');
 const note = document.getElementById('formNote');
 
@@ -24,6 +26,11 @@ form.addEventListener('submit', async (e) => {
       headers: { 'Accept': 'application/json' }
     });
     if (response.ok) {
+      emailjs.send("service_kf1k7sj","template_kvjki9f", {
+      name: data.get('name'),
+      email: data.get('email'),
+      message: data.get('message')
+});
       note.textContent = "Thanks — we'll get back to you soon.";
       form.reset();
     } else {
